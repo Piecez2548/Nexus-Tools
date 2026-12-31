@@ -208,3 +208,10 @@ test("password generator follows the chosen options", async ({ page }) => {
   for (const name of ["Lowercase (a-z)", "Digits (0-9)"]) await dialog.getByLabel(name).uncheck();
   await expect(dialog.getByRole("alert")).toContainText("at least one kind");
 });
+
+test("home shortcut opens the form on receipts", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Receipt/ }).click();
+  await expect(page).toHaveURL(/\/invoice\?type=receipt$/);
+  await expect(page.getByRole("dialog").getByLabel("Document type")).toHaveValue("receipt");
+});

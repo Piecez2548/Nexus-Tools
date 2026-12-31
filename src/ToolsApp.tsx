@@ -24,6 +24,7 @@ import {
   toolCatalog,
   filterTools,
   toolPath,
+  popularTools,
   type CategoryId,
   type Tool,
 } from "./catalog";
@@ -64,11 +65,11 @@ export default function ToolsApp() {
     ),
   );
   // Modified clicks stay with the browser, so a tool can open in a new tab or window.
-  const followToolLink = (event: MouseEvent<HTMLAnchorElement>, tool: Tool) => {
+  const followToolLink = (event: MouseEvent<HTMLAnchorElement>, tool: Tool, search?: string) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     event.currentTarget.focus();
-    openTool(tool);
+    openTool(tool, search);
   };
   const activeToolId = activeTool?.id;
   useEffect(() => {
@@ -363,7 +364,33 @@ export default function ToolsApp() {
                   "รวมเครื่องมือสำหรับเอกสาร รูปภาพ และงานประจำวัน ไว้ในที่เดียว",
                 )}
               </p>
-              <ul className="hero-stats reveal" style={{ "--i": 3 } as CSSProperties}>
+              <div className="popular-tools reveal" style={{ "--i": 3 } as CSSProperties}>
+                <h2 id="popular-heading">{text("Everyday in Thailand", "คนไทยใช้บ่อย")}</h2>
+                <ul aria-labelledby="popular-heading">
+                  {popularTools.map((item) => {
+                    const tool = toolCatalog.find((entry) => entry.id === item.id)!;
+                    const group = categories.find((entry) => entry.id === tool.category)!;
+                    return (
+                      <li key={item.id}>
+                        <a
+                          className={`popular-card tone-${group.color}`}
+                          href={toolPath(tool.id) + (item.search ?? "")}
+                          onClick={(event) => followToolLink(event, tool, item.search)}
+                        >
+                          <span className="popular-icon" aria-hidden="true">
+                            <tool.icon size={22} strokeWidth={1.8} />
+                          </span>
+                          <span className="popular-copy">
+                            <strong>{item.name[language]}</strong>
+                            <small>{item.hint[language]}</small>
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <ul className="hero-stats reveal" style={{ "--i": 4 } as CSSProperties}>
                 <li>
                   <b aria-label={String(toolCount)}>{animatedTools}</b>{" "}
                   {text("tools", "เครื่องมือ")}
@@ -377,7 +404,7 @@ export default function ToolsApp() {
               <a
                 href="#tool-list"
                 className="hero-link reveal"
-                style={{ "--i": 4 } as CSSProperties}
+                style={{ "--i": 5 } as CSSProperties}
                 onClick={(event) => {
                   event.preventDefault();
                   scrollToList();
