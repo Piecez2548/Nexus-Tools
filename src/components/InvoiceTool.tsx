@@ -18,6 +18,11 @@ function localToday() {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
+/** A home page shortcut opens the form on receipts with `?type=receipt`. */
+function initialKind(): DocumentKind {
+  return new URLSearchParams(location.search).get("type") === "receipt" ? "receipt" : "invoice";
+}
+
 export default function InvoiceTool() {
   const { language } = useLanguageStore();
   const t = (en: string, th: string) => (language === "th" ? th : en);
@@ -25,7 +30,7 @@ export default function InvoiceTool() {
   const logoController = useRef<AbortController | null>(null);
   useEffect(() => () => logoController.current?.abort(), []);
   const [previewOnly, setPreviewOnly] = useState(false);
-  const [kind, setKind] = useState<DocumentKind>("invoice"), [sourceNumber, setSourceNumber] = useState("");
+  const [kind, setKind] = useState<DocumentKind>(initialKind), [sourceNumber, setSourceNumber] = useState("");
   const [paidConfirmed, setPaidConfirmed] = useState(false), [promptPayPhone, setPromptPayPhone] = useState(""), [promptPayConfirmed, setPromptPayConfirmed] = useState(false);
   const [details, setDetails] = useState({ title: "", payment: "", notes: "", approver: "", recipient: "" });
   const [watermark, setWatermark] = useState("");
@@ -38,7 +43,7 @@ export default function InvoiceTool() {
   const [date, setDate] = useState(localToday);
   const [seller, setSeller] = useState(""),
     [customer, setCustomer] = useState(""),
-    [number, setNumber] = useState(() => suggestNumber("invoice", date));
+    [number, setNumber] = useState(() => suggestNumber(initialKind(), date));
   const [currency, setCurrency] = useState("THB"),
     [tax, setTax] = useState("0");
   const [items, setItems] = useState<InvoiceItem[]>([

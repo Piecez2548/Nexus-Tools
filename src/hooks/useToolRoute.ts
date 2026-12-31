@@ -12,9 +12,9 @@ export function useToolRoute(toolTitle: (tool: Tool) => string, leaveMessage: st
   const dirty = useRef(false);
   const setDirty = useCallback((value: boolean) => { dirty.current = value; }, []);
 
-  const openTool = useCallback((tool: Tool) => {
+  const openTool = useCallback((tool: Tool, search = "") => {
     dirty.current = false;
-    history.pushState(null, "", toolPath(tool.id));
+    history.pushState(null, "", toolPath(tool.id) + search);
     setActiveTool(tool);
   }, []);
   // Closing with the X button, Esc or a click outside asks the same question as Back.

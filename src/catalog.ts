@@ -400,6 +400,15 @@ export const toolCatalog = [
 ] as const;
 export type Tool = (typeof toolCatalog)[number];
 export type ToolId = Tool["id"];
+/** Shortcuts shown first on the home page: the everyday money and paperwork jobs in Thailand. */
+export const popularTools: { id: ToolId; name: Copy; hint: Copy; search?: string }[] = [
+  { id: "promptpay-qr", name: copy("PromptPay QR", "QR พร้อมเพย์"), hint: copy("Get paid with a fixed amount", "รับเงินตามยอดที่กำหนด") },
+  { id: "invoice", search: "?type=receipt", name: copy("Receipt", "ออกใบเสร็จ"), hint: copy("A4 PDF with Thai text", "ไฟล์ PDF ขนาด A4") },
+  { id: "income-tax", name: copy("Income tax", "ภาษีเงินได้บุคคลธรรมดา"), hint: copy("Progressive rates on net income", "คิดตามขั้นบันไดจากเงินได้สุทธิ") },
+  { id: "withholding-tax", name: copy("Withholding tax", "ภาษีหัก ณ ที่จ่าย"), hint: copy("Tax withheld and amount to pay", "ยอดหักและยอดโอนจ่าย") },
+  { id: "vat-calculator", name: copy("VAT 7%", "คำนวณ VAT 7%"), hint: copy("Add VAT or take it out", "บวกหรือแยก VAT") },
+  { id: "baht-text", name: copy("Baht text", "บาทเป็นตัวอักษร"), hint: copy("Amounts in Thai words", "สำหรับเช็คและเอกสาร") },
+];
 // `/ocr/` is the runtime asset folder, so the OCR tool needs a different address.
 const slugOverrides: Partial<Record<ToolId, string>> = { ocr: "ocr-thai-english" };
 export const toolPath = (id: ToolId) => `/${slugOverrides[id] ?? id}`;

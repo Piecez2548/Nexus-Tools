@@ -293,7 +293,7 @@ html .tools-app {
   .hero {
     position: relative;
     isolation: isolate;
-    padding: 64px 0 36px;
+    padding: 32px 0 36px;
   }
   .hero::before {
     content: "";
@@ -311,7 +311,7 @@ html .tools-app {
   .eyebrow {
     font-size: 12px;
     letter-spacing: 0.26em;
-    margin-bottom: 22px;
+    margin-bottom: 12px;
     color: var(--accent-text);
   }
   .eyebrow span {
@@ -323,7 +323,7 @@ html .tools-app {
   .hero h1 {
     max-width: 820px;
     margin: 0 auto;
-    font-size: 58px;
+    font-size: 44px;
     font-weight: 700;
     line-height: 1.35;
     letter-spacing: -0.5px;
@@ -343,7 +343,7 @@ html .tools-app {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin: 26px 0 28px;
+    margin: 22px 0;
     padding: 0;
   }
   .hero-stats li {
@@ -373,6 +373,70 @@ html .tools-app {
   .hero-link:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px var(--hero-glow);
+  }
+
+  /* ---------- Everyday shortcuts ---------- */
+  .popular-tools {
+    max-width: 960px;
+    margin: 24px auto 0;
+    text-align: left;
+  }
+  .hero .popular-tools h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .popular-tools ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .popular-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    color: var(--ink);
+    transition:
+      transform 0.2s,
+      border-color 0.2s;
+  }
+  .popular-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color);
+  }
+  .popular-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--color);
+    color: var(--icon-ink);
+  }
+  .popular-copy {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .popular-copy strong {
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .popular-copy small {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-ink);
   }
 
   /* ---------- Category row ---------- */
@@ -832,14 +896,23 @@ html .tools-app {
       padding: 0 20px;
     }
     .hero {
-      padding: 40px 0 28px;
+      padding: 24px 0 28px;
     }
     .hero h1 {
-      font-size: 38px;
+      font-size: 30px;
     }
     .hero p {
       font-size: 16px;
       max-width: 520px;
+    }
+    .popular-tools ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .popular-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
     }
     .category-strip {
       flex-wrap: nowrap;
